@@ -1,0 +1,14 @@
+{
+  "title": "Position Fairness and the Instability of Nash-Optimal Allocations",
+  "status": "preprint",
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25139864",
+  "zenodoDoi": "10.5281/zenodo.25139864",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "Two allocations maximizing Nash welfare can give one agent very different bundles. Even with three agents and strictly positive additive values, no fixed number of deletions from the better bundle bounds this difference. Nevertheless, a deterministic, scale-invariant mechanism can guarantee position envy-freeness up to one good while always returning an EF1 and Pareto optimal allocation. The key is to choose one allocation for each multiset of normalized reports. These results answer both questions in the discussion of Mahara, Mizutani, Oki and Yokoyama (AAAI 2026, Section 7).",
+  "verification": "An independent fresh-project replay verified six Lean 4.33.1 modules, 61 axiom reports using only standard axioms, and two exact Python suites. The result concerns integral allocations and does not claim polynomial-time running time.",
+  "aiDisclosure": "AI assistance was used in developing the arguments, formal proofs, checks and exposition."
+}
