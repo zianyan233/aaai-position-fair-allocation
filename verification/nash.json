@@ -1,0 +1,25 @@
+{
+  "family": {
+    "count_classes": 1705248,
+    "direct_allocations": 199260,
+    "full_t_max": 4,
+    "largest_number_of_goods": 131,
+    "t_max": 64,
+    "t_min": 1
+  },
+  "integer_example": {
+    "allocations": 243,
+    "first": [
+      2,
+      4,
+      6
+    ],
+    "maximizers": 12,
+    "optimum": 48,
+    "second": [
+      6,
+      4,
+      2
+    ]
+  }
+}

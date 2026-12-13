@@ -1,0 +1,27 @@
+{
+  "title": "Position Fairness and the Instability of Nash-Optimal Allocations",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "v1.0.0",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>This preprint answers both questions in Section 7 of Mahara et al. (AAAI 2026). With three agents and strictly positive rational additive values, no fixed number of deletions bounds the difference between two maximum-Nash-welfare allocations. For arbitrary nonnegative additive utilities, a deterministic scale-invariant mechanism achieves position EF1, EF1, and integral Pareto optimality. The archive includes LaTeX, Lean 4 and exact verification scripts.</p>",
+  "license": "MIT",
+  "keywords": [
+    "fair division",
+    "Nash welfare",
+    "position fairness",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1609/aaai.v40i20.38763",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}

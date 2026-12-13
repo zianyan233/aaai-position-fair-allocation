@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this construction or formalization, please cite the preprint."
+type: software
+title: "Position Fairness and the Instability of Nash-Optimal Allocations"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT
+keywords:
+  - fair division
+  - indivisible goods
+  - maximum Nash welfare
+  - position envy-freeness
+  - Pareto optimality
+  - formal verification

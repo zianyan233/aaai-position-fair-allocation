@@ -1,0 +1,149 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=27mm,right=27mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A54}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Position Fairness and the Instability of Nash-Optimal Allocations},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sct}[2]{\par\vspace{3pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Position fairness and Nash-optimal allocations}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Fair division of indivisible goods\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11.5pt}{15.2pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries RESEARCH PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 13 December 2026}
+\par\vspace{5pt}
+{\huge\color{ink}\bfseries Position Fairness and the Instability\\[2pt]of Nash-Optimal Allocations}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small 0009-0002-0915-1481}
+
+\vspace{4pt}
+\lead{Abstract.} Two allocations maximizing Nash welfare can give one agent very different bundles. Even with three agents and strictly positive additive values, no fixed number of deletions from the better bundle bounds this difference. Nevertheless, a deterministic, scale-invariant mechanism can guarantee position envy-freeness up to one good while always returning an EF1 and Pareto optimal allocation. The key is to choose one allocation for each multiset of normalized reports. These results answer both questions in the discussion of Mahara, Mizutani, Oki and Yokoyama [1, §7].
+
+\sct{1}{A five-good counterexample}
+
+Let \(N\) be a finite nonempty set of agents and \(\G\) a finite set of goods. Utilities are additive, \(u_i(S)=\sum_{g\in S}v_{ig}\) with \(v_{ig}\ge 0\). An allocation \(A\) partitions all goods into bundles \(A_i\), possibly empty. Maximizing the geometric mean is equivalent to maximizing the Nash product \(\prod_i u_i(A_i)\).
+
+For two agents with positive optimal product, [1, Thm.~6; 3, slide 11] bounds the difference between any two maximum Nash welfare (MNW) allocations \(A,B\): if \(B_i\ne\varnothing\), some \(g\in B_i\) has \(u_i(B_i\mathbin{\backslash}\{g\})\le u_i(A_i)\). The conjectured extension fails at three agents. Consider the following instance, with agents indexed from zero:
+\[
+\begin{array}{c|rrrrr}
+ & a&b&c&z&w\\ \hline
+0&2&2&2&1&1\\
+1&1&2&2&4&1\\
+2&1&1&1&4&2\\ \hline
+\text{owner in }A&0&1&1&2&2\\
+\text{owner in }B&0&0&0&1&2
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+ & \text{utilities}&\text{product}\\ \hline
+A&(2,4,6)&48\\
+B&(6,4,2)&48
+\end{array}
+\]
+To see optimality, note that total utility is at most 12. If it is at most 11, three nonnegative integers have product at most \(3\cdot4\cdot4=48\) by balancing. At total 12 every good goes to a highest valuer, so all utilities are even and the last agent gets 2 or 6. The best remaining pair is then \((4,6)\) or \((2,4)\), respectively. Thus 48 is optimal. Removing any good from \(B_0\) leaves value \(4>2\).
+
+This is also a possible failure of a single deterministic MNW rule. Choose \(A\) on the displayed ordered profile, and \(B\) with positions swapped on the profile swapping rows 0 and 1. The two inputs differ; on every other input break MNW ties by a fixed order. The mechanism needs no agent identities. The same agent can receive both bundles.
+
+\newpage
+\sct{2}{An unbounded gap with three agents}
+
+\lead{Theorem 1.} For each integer \(t\ge 1\) there is a three-agent instance with \(2t+3\) goods, strictly positive rational singleton values and two MNW allocations \(A,B\) such that
+\[
+   u_0(A_0)<u_0(B_0\mathbin{\backslash} S)
+   \qquad\text{for all }S\subseteq B_0\text{ with } |S|\le t.
+\]
+Thus a bound depending only on the number of agents is impossible.
+
+\lead{Construction.} Write \(k=t+1\) and \(\varepsilon=1/(1024k^3)\). There are \(2t+1\) ordinary goods of the same type and two special goods. The table lists values \emph{per good}:
+\[
+\begin{array}{c|ccc}
+ &\text{ordinary}&z&w\\ \hline
+0&1&\varepsilon&\varepsilon\\
+1&1&2t&\varepsilon\\
+2&\varepsilon&3t+1&t+1
+\end{array}
+\]
+In \(A\), agents 0 and 1 take \(t\) and \(t+1\) ordinary goods, respectively, and agent 2 takes both special goods. In \(B\), agent 0 takes all ordinary goods, agent 1 takes \(z\), and agent 2 takes \(w\). Both products are
+\[
+ P=t(t+1)(4t+2)=(2t+1)\,2t(t+1).
+\]
+
+\lead{Proof of optimality.} First set the entries marked \(\varepsilon\) to zero. For any allocation let \((x,y,r)\) be the resulting integer utilities. Two nonnegative integers with sum at most \(2d+1\) have product at most \(d(d+1)\), and if \(d>0\) equality requires using the whole sum. Indeed, a sum of at most \(2d\) gives at most \(d^2\), and moving a unit from the larger to the smaller improves the product whenever their difference is at least two.
+
+If agent 2 has \(z\), then \(x+y\le 2t+1\) and \(r\le 4t+2\). This gives \(xyr\le P\). Equality requires every ordinary good to go to agent 0 or 1, and \(w\) to agent 2.
+
+Otherwise, \(x+y\le 4t+1\) and \(r\le t+1\), so again \(xyr\le P\). Equality forces \(z\) to agent 1, \(w\) to agent 2, and all ordinary goods to the first two agents. In either case every allocation attaining \(P\) uses only positive entries and is unchanged when we restore \(\varepsilon\).
+
+Every other product is at most \(P-1\). Each utility increases by at most \(3k\varepsilon\) because \(2t+3\le3k\); every utility before and after the change is at most \(8k\) since the initial utilities are at most \(4k\). Changing one factor at a time increases the product in total by at most
+\[
+    3(3k\varepsilon)(8k)^2=576k^3\varepsilon<1.
+\]
+Thus \(A,B\) are still optimal. Removing at most \(t\) ordinary goods from \(B_0\) leaves at least \(t+1\), whereas \(A_0\) has only \(t\). In fact exactly \(t+1\) deletions are necessary and sufficient.\qend
+
+\newpage
+\sct{3}{A position-fair selector}
+
+An allocation is \emph{envy-free up to one good} (EF1) if, for all \(i,j\) with \(A_j\ne\varnothing\), some \(g\in A_j\) satisfies \(u_i(A_i)\ge u_i(A_j\mathbin{\backslash}\{g\})\). Pareto optimality (PO) excludes any other integral allocation that weakly improves every utility and strictly improves one.
+
+An order \(\pi\) maps agents to positions. The mechanism sees only the ordered profile \(v^\pi\) with row \(p\) equal to \(v_{\pi^{-1}(p)}\). Write \(A_i^\pi\) for the bundle it returns at position \(\pi(i)\). The rule is \emph{position envy-free up to one good} (PEF1) if for all orders \(\pi,\pi'\) and agents \(i\) with \(A_i^{\pi'}\ne\varnothing\), some \(g\in A_i^{\pi'}\) satisfies
+\[
+ u_i(A_i^\pi)\ge u_i(A_i^{\pi'}\mathbin{\backslash}\{g\}).
+\]
+
+\lead{Theorem 2.} For any finite number of agents \(n\ge 1\) and goods \(m\ge0\), there is a deterministic, scale-invariant PEF1 rule that always returns an EF1 and PO allocation for nonnegative additive utilities.
+
+\lead{Proof.} First take any fixed rule that returns an EF1 and PO allocation. We give a self-contained choice below. Normalize each positive-total row to sum to one and leave zero rows zero. Sort the normalized rows lexicographically in a fixed order of goods, using input position to break exact ties. Apply the fixed rule to that sorted profile, then send each bundle back to the position from which its row came.
+
+Normalization preserves all within-agent comparisons. Hence EF1 and PO transfer back, and independent positive rescalings have no effect. Every input order of the same agents gives exactly the same sorted array, even at ties. Consequently the rule selects one and the same allocation in sorted coordinates. The two sorted positions occupied by an agent under two input orders have identical normalized rows. EF1 applied to these two positions in the single sorted allocation proves PEF1.
+
+\lead{A base rule including zero utilities.} On the sorted profile take \(d\) to be the minimum of 1 and all strictly positive differences between two bundle values of the same agent. This is positive by finiteness. Choose a maximizer of
+\[
+                  \prod_i \big(u_i(A_i)+d\big)
+\]
+with a fixed tie-break on owner vectors. It is PO since all factors are positive. Write \(a_i=u_i(A_i)\). For \(i\ne j\) and \(g\in A_j\), moving \(g\) to \(i\) cannot raise the product. Cancelling unchanged factors and rearranging gives
+\[
+             v_{ig}(a_j+d)\le v_{jg}(a_i+d+v_{ig}).
+\]
+If EF1 failed for \(i,j\), then \(A_j\ne\varnothing\) and \(a_i+d+v_{ig}\le u_i(A_j)\) for every \(g\in A_j\) by the choice of \(d\). Summation yields \(u_i(A_j)(a_j+d)\le a_j u_i(A_j)\), impossible because \(u_i(A_j)>0\). This proves the theorem.\qend
+
+\newpage
+\sct{4}{What the two results distinguish}
+
+The two questions in [1, §7] have different quantifiers. The first compares \emph{arbitrary} optima of the same instance. In the three-agent family an agent's utility gap is \(t+1\), while every single good is worth at most one to that agent. The second asks for \emph{one} well-behaved selection rule. The rule in Theorem 2 compares only positions in a common canonical allocation. It does not assert anonymity of the allocation when identical reports exchange positions.
+
+The known EF1 and PO theorem for MNW [2] also supplies a base allocation with the appropriate convention when the maximum product is zero. In that case one first selects a largest set of agents who can receive positive utilities simultaneously and maximizes their product. Arbitrary maximizers of an identically zero product need not be PO. The positive-offset construction above avoids any reliance on this convention. Its purpose is existence; enumeration of bundles and allocations is not a polynomial-time algorithm. No fractional Pareto guarantee is asserted.
+
+\lead{Positivity convention.} An additive utility is zero on the empty bundle, so the notation \(u_a:2^{\G}\to\mathbb{R}_{>0}\) in [1, §4.1] cannot literally include that bundle. The authors' slides [3, slides 11--12] state the bound for positive optimal product. Both counterexamples satisfy that condition and even value every nonempty bundle strictly positively. The second question allows arbitrary nonnegative entries.
+
+\sct{5}{Verification}
+
+The Lean 4.33.1 development uses a function from goods to positions to encode a complete allocation. \texttt{Family.no\_fixed\_bound} proves Theorem 1 for every positive \(t\), including the perturbation estimate. \texttt{rational\_entry} and \texttt{exact\_removal} verify rationality and sufficiency of \(t+1\) deletions. \texttt{Example.mnw\_counterexample} and \texttt{Example.bad\_mnw\_rule} cover the integer example and its ordered selector. \texttt{position\_fair\_mechanism} proves Theorem 2. The proof uses fixed representatives of permutation orbits and fixed choices among optimizers. Sorting and lexicographic tie-breaking implement these choices; the formal argument does not require a particular ordering.
+
+The independent integer checks enumerate all \(3^5\) assignments for the small example and find 12 maximizers. For \(1\le t\le64\), they cover \(1\,705\,248\) count classes of allocations, checking full labeled histograms as well for \(t\le4\). The rational selector tests cover \(2\,285\) profiles, \(15\,276\) orderings, and \(735\,156\) comparisons across pairs of orders and agents. These computations supplement the general proofs.
+
+\sct{}{References}
+{\fontsize{10.2pt}{13.5pt}\selectfont
+[1] R.~Mahara, R.~Mizutani, T.~Oki and T.~Yokoyama. \href{https://doi.org/10.1609/aaai.v40i20.38763}{Position Fair Mechanisms Allocating Indivisible Goods}. Proceedings of AAAI 40(20), 17137--17144, 2026. Definitions 1--2, Theorem 6 and §7. \href{https://arxiv.org/abs/2409.06423v2}{Extended version}.\par
+[2] I.~Caragiannis, D.~Kurokawa, H.~Moulin, A.~D.~Procaccia, N.~Shah and J.~Wang. \href{https://doi.org/10.1145/3355902}{The Unreasonable Fairness of Maximum Nash Welfare}. ACM Transactions on Economics and Computation 7(3), Article 12, 2019.\par
+[3] T.~Yokoyama. \href{https://speakerdeck.com/tomonatu8/position-fair-mechanisms-allocating-indivisible-goods-aaai-2026}{Position Fair Mechanisms Allocating Indivisible Goods}. AAAI 2026 presentation, slides 11--12.\par}
+\vfill
+{\footnotesize\color{ink}AI assistance was used in developing the arguments, formal proofs, checks and exposition. This is a preprint, not a peer-reviewed publication.\par}
+\end{document}
